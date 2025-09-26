@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_event.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_backup_event.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigBackupEventControllerProto";
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/error_details.proto";
+import "google/rpc/status.proto";
+import "google/rpc/code.proto";
+import "config_backup_event_model.proto";
+
+// Config Backup service definition
+service ConfigBackupEventController {
+  rpc GetConfigBackupEventById(GetConfigBackupEventRequest) returns (GetConfigBackupEventResponse);
+  rpc ListConfigBackupEvents(ListConfigBackupEventsRequest) returns (GetConfigBackupsResponse);
+  rpc CreateConfigBackupEvent(CreateConfigBackupEventRequest) returns (CreateConfigBackupEventResponse);
+  rpc UpdateConfigBackupEvent(UpdateConfigBackupEventRequest) returns (UpdateConfigBackupEventResponse);
+}
+
+message GetConfigBackupEventRequest {
+  string backup_event_id = 1;
+}
+
+message GetConfigBackupEventResponse {
+  ConfigBackupEventModel backup_event = 1;
+}
+
+message ListConfigBackupEventsRequest {
+  optional string device_id = 1;
+}
+
+message GetConfigBackupsResponse {
+  repeated ConfigBackupEventModel backup_events = 1;
+}
+
+message CreateConfigBackupEventRequest {
+  ConfigBackupEventModel backup_event = 1;
+}
+
+message CreateConfigBackupEventResponse {
+  ConfigBackupEventModel backup_event = 1;
+}
+
+message UpdateConfigBackupEventRequest {
+  ConfigBackupEventUpdateModel backup_event = 1;
+}
+
+message UpdateConfigBackupEventResponse {
+  ConfigBackupEventModel backup_event = 1;
+}

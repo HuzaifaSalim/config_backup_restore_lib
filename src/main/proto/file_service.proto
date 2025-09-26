@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_restore_file_service.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_backup_restore_file_service.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "FileServiceProto";
+
+// File service definition
+service FileService {
+
+  rpc GeneratePresignedPostPolicy(GeneratePresignedPostPolicyRequest) 
+        returns (GeneratePresignedPostPolicyResponse);
+
+  rpc GenerateDownloadPresignedUrl(GenerateDownloadPresignedUrlRequest) 
+      returns (GenerateDownloadPresignedUrlResponse);
+
+  rpc ListFiles(ListFilesRequest) 
+    returns (ListFilesResponse);
+
+  rpc DeleteFile(DeleteFileRequest) 
+      returns (DeleteFileResponse);
+}
+
+// File metadata key-value
+message FileMetadataEntry {
+  string key = 1;
+  string value = 2;
+}
+
+// Generate upload presigned URL
+message GenerateUploadPresignedUrlRequest {
+  string object_name = 1;
+  repeated FileMetadataEntry metadata = 2;
+}
+
+message GenerateUploadPresignedUrlResponse {
+  string upload_url = 1;
+}
+
+message GeneratePresignedPostPolicyRequest {
+    string object_name = 1;
+    repeated FileMetadataEntry metadata = 2;
+}
+
+message GeneratePresignedPostPolicyResponse {
+    string url = 1;
+    map<string, string> fields = 2;
+}
+
+// Generate download presigned URL
+message GenerateDownloadPresignedUrlRequest {
+  string object_name = 1;
+}
+
+message GenerateDownloadPresignedUrlResponse {
+  string download_url = 1;
+  map<string, string> metadata = 2;
+}
+
+message ListFilesRequest {
+}
+
+message ListFilesResponse {
+    repeated File files = 1;
+}
+
+message DeleteFileRequest {
+  string object_name = 1;
+}
+
+message DeleteFileResponse {
+  // Empty
+}
+
+message File {
+    string object_name = 1;
+    int64 size = 2;
+    string last_modified = 3;
+    map<string, string> metadata = 4;
+}

@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_policy.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_backup_policy.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigBackupPolicyModelProto";
+
+
+message RetentionPolicyModel {
+  int32 maxCount = 5;
+  int32 maxDays = 6;
+}
+// The Config backup policy.
+message ConfigBackupPolicyModel {
+  string id = 1;
+  string name = 2;
+  bool enable = 3;
+  repeated string deviceIds = 4;
+  optional string scheduleExpr = 5;
+  RetentionPolicyModel retentionPolicy = 6;
+  optional string lastRunTime = 7;
+  optional string nextRunTime = 8;
+  optional string createdAt = 9;
+  optional string updatedAt = 10;
+}
+
+message ConfigBackupPolicyUpdateModel {
+  string id = 1;
+  optional string name = 2;
+  optional bool enable = 3;
+  optional string scheduleExpr = 4;
+  optional DeviceIdsUpdateModel deviceIdsUpdate = 5;
+  optional RetentionPolicyModel RetentionPolicy = 6;
+  optional string lastRunTime = 7;
+  optional string nextRunTime = 8;
+  optional string updatedAt = 9;
+}
+
+message DeviceIdsUpdateModel {
+  repeated string deviceIds = 1;
+}

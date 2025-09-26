@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_restore.controller.grpc;
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/timestamp.proto";
+import "google/rpc/code.proto";
+import "google/rpc/status.proto";
+import "google/rpc/error_details.proto";
+
+option java_multiple_files = true;
+option java_package = "net.canogaperkins.smm.config_backup_restore.controller.grpc.lib";
+option java_outer_classname = "ConfigBackupRestoreControllerProto";
+
+/**
+ * The ConfigBackupRestoreController service API.
+ */
+service ConfigBackupRestoreController {
+    rpc GetBackup (GetBackupRequest) returns (GetBackupResponse);
+    rpc InitBackup (InitBackupRequest) returns (InitBackupResponse);
+}
+
+message GetBackupRequest {
+
+}
+
+message GetBackupResponse {
+    
+}
+
+message InitBackupRequest {
+  repeated string device_ids = 1;
+}
+
+message InitBackupResponse {
+  string backup_event_id = 1;
+}

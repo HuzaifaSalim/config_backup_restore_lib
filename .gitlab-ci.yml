@@ -1,0 +1,39 @@
+default:
+  image: ${CI_REGISTRY}/devops/containers/smm-builder
+
+variables:
+  MAVEN_OPTS: >-
+    -Dmaven.repo.local=${CI_PROJECT_DIR}/.m2/repository
+  MAVEN_CLI_OPTS: "--batch-mode"
+
+stages:
+  - build
+  - deploy
+
+build_job:
+  stage: build
+  script:
+    - mvn ${MAVEN_CLI_OPTS} compile
+
+# test_job:
+#   stage: test
+#   script:
+#     - mvn ${MAVEN_CLI_OPTS} verify
+
+# publish-docs_job:
+#   stage: deploy
+#   script:
+#     - ./.gitlab-ci-docs.sh
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy_job:
+  stage: deploy
+  script:
+    - echo "ARTIFACTORY_USERNAME is $ARTIFACTORY_USERNAME"
+    - echo "MAVEN_USERNAME is $MAVEN_USERNAME"
+    - export MAVEN_USERNAME="$ARTIFACTORY_USERNAME"
+    - export MAVEN_PASSWORD="$ARTIFACTORY_PASSWORD"
+    - mvn ${MAVEN_CLI_OPTS} deploy -DskipTests
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_event.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_backup_event.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigBackupEventModelProto";
+
+
+// The Config backup policy.
+message ConfigBackupEventModel {
+  string id = 1;
+  string deviceId = 2;
+  optional string policyId = 3;
+  string eventType = 4;
+  optional string status = 5;
+  optional string deletedBy = 6;
+  optional string message = 7;
+  optional string fileName = 8;
+  optional string startedAt = 9;
+  optional string completedAt = 10;
+  optional string expireAt = 11;
+  optional string updatedAt = 12;
+}
+
+
+message ConfigBackupEventUpdateModel {
+  string id = 1;
+  optional string status = 2;
+  optional string deletedBy = 3;
+  optional string message = 4;
+  optional string fileName = 5;
+  optional string completedAt = 6;
+  optional string expireAt = 7;
+  optional string updatedAt = 8;
+}

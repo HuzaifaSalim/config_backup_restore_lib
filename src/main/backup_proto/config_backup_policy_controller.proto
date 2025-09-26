@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_policy.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_backup_policy.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigBackupPolicyControllerProto";
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/error_details.proto";
+import "google/rpc/status.proto";
+import "google/rpc/code.proto";
+import "config_backup_policy_model.proto";
+
+// Config Backup service definition
+service ConfigBackupPolicyController {
+  rpc GetPolicy(GetPolicyRequest) returns (GetPolicyResponse);
+  rpc GetDevicePolicy(GetDevicePolicyRequest) returns (GetPolicyResponse);
+  rpc ListPolicies(ListPoliciesRequest) returns (ListPoliciesResponse);
+  rpc createPolicy(CreatePolicyRequest) returns (CreatePolicyResponse);
+  rpc updatePolicy(UpdatePolicyRequest) returns (UpdatePolicyResponse);
+}
+
+message GetPolicyRequest {
+  string id = 1;
+}
+
+message GetDevicePolicyRequest {
+  string deviceId = 1;
+}
+
+message GetPolicyResponse {
+  ConfigBackupPolicyModel policy = 1;
+}
+
+message ListPoliciesRequest {
+}
+
+message ListPoliciesResponse {
+  repeated ConfigBackupPolicyModel policies = 1;
+}
+
+message CreatePolicyRequest {
+  ConfigBackupPolicyModel policy = 1;
+}
+
+message CreatePolicyResponse {
+  ConfigBackupPolicyModel policy = 1;
+}
+
+message UpdatePolicyRequest {
+  ConfigBackupPolicyUpdateModel policy = 1;
+}
+
+message UpdatePolicyResponse {
+  ConfigBackupPolicyModel policy = 1;
+}
