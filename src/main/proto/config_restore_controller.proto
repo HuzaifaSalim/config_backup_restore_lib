@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_restore.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_restore.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigRestoreControllerProto";
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/error_details.proto";
+import "google/rpc/status.proto";
+import "google/rpc/code.proto";
+import "config_restore_model.proto";
+
+// Config restore service definition
+service ConfigRestoreController {
+  rpc StageBackup (StageBackupRequest) returns (StageBackupResponse);
+  rpc UnstageBackup (UnstageBackupRequest) returns (StageBackupResponse);
+  // Apply currently staged config as startup
+  rpc ApplyAsStartup(ApplyStartupRequest) returns (StageBackupResponse);
+  rpc GetRestoreState (GetDeviceRestoreStateRequest) returns (GetDeviceRestoreStateResponse); 
+}
+
+
+message StageBackupRequest {
+  ConfigRestoreModel restore_state = 1;
+}
+message StageBackupResponse {
+  bool success = 1;
+  string message = 2;
+
+}
+message UnstageBackupRequest {
+  string device_id = 1;
+}
+
+message RestoreStateIdResponse {
+  string restore_state_id = 1;
+}
+
+message ApplyStartupRequest {
+  string device_id = 1;             // Device whose staged config to apply as startup
+}
+
+message GetDeviceRestoreStateRequest {
+  string device_id = 1;
+}
+message GetDeviceRestoreStateResponse {
+  ConfigRestoreModel restore_state = 1;
+}
+
+

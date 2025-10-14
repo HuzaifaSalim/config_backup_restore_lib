@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_file.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_backup_file.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigBackupFileControllerProto";
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/error_details.proto";
+import "google/rpc/status.proto";
+import "google/rpc/code.proto";
+import "config_backup_file_model.proto";
+
+// Config Backup file service definition
+service ConfigBackupFileController {
+  rpc FindBackupFile(FindBackupFileRequest) returns (ConfigBackupFileModel);
+  rpc ListBackupFiles(ListBackupFilesRequest) returns (ListBackupFilesResponse);
+  rpc CreateBackupFile(CreateBackupFileRequest) returns (ConfigBackupFileModel);
+  rpc UpdateBackupFile(UpdateBackupFileRequest) returns (BackupFileIdResponse);
+  rpc FindBackupFileByChecksum(FindBackupFileByChecksumRequest) returns (BackupFileIdResponse);
+  rpc UpdateFileRefCount (UpdateCountRequest) returns (UpdateCountResponse);
+  rpc ReferenceFileByChecksum (ReferenceFileByChecksumRequest) returns (ReferenceFileByChecksumResponse);
+  rpc GetDeviceBackupCount (GetBackupCountRequest) returns (GetBackupCountResponse);
+}
+
+// find file by id
+message FindBackupFileRequest {
+  string id = 1;
+}
+
+message ListBackupFilesRequest {
+  optional string device_id = 1;
+}
+
+message ListBackupFilesResponse {
+  repeated ConfigBackupFileModel backup_files = 1;
+}
+
+message CreateBackupFileRequest {
+  ConfigBackupFileModel backup_file = 1;
+}
+
+message UpdateBackupFileRequest {
+  ConfigBackupFileUpdateModel backup_file = 1;
+}
+
+message BackupFileIdResponse {
+  string id = 1;
+}
+
+message FindBackupFileByChecksumRequest {
+  string checksum = 1;
+}
+
+message UpdateCountRequest {
+  string file_id = 1;
+  CountOperation operation = 2;
+}
+
+enum CountOperation {
+  INCREMENT = 0;
+  DECREMENT = 1;
+}
+
+message UpdateCountResponse {
+  bool success = 1;
+  int32 updated_count = 2;
+  string message = 3;
+}
+
+message ReferenceFileByChecksumRequest {
+  string checksum = 1;
+  string device_id = 2;
+}
+
+message ReferenceFileByChecksumResponse {
+  bool success = 1;
+  string file_id = 2;
+  int32 updated_ref_count = 3;
+  string message = 4;
+}
+
+message GetBackupCountRequest {
+  string device_id = 1;
+}
+
+message GetBackupCountResponse {
+  string device_id = 1;
+  int32 backup_count = 2;
+}

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_backup_file.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_backup_file.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigBackupFileModelProto";
+
+
+// The Config backup file.
+message ConfigBackupFileModel {
+  string id = 1;
+  string fileName = 2;
+  string checksum = 3;
+  string deviceId = 4;
+  int32 refCount = 5;
+  optional bool isDeleted = 6;
+  optional string createdAt = 7;
+  optional string updatedAt = 8;
+}
+
+message ConfigBackupFileUpdateModel {
+  string id = 1;
+  optional int32 refCount = 2;
+  optional bool isDeleted = 3;
+  optional string updatedAt = 4;
+}

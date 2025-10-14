@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.device_policy.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.device_policy.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "DevicePolicyControllerProto";
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/error_details.proto";
+import "google/rpc/status.proto";
+import "google/rpc/code.proto";
+import "device_policy_model.proto";
+
+// DevicePolicy mapper service definition
+service DevicePolicyController {
+  rpc GetDevicePolicy(GetDevicePolicyRequest) returns (DevicePolicyModel);
+  rpc ListDevicesByPolicyId(ListDevicesByPolicyRequest) returns (ListDevicesByPolicyResponse);
+  rpc CreateDevicePolicy(CreateDevicePolicyRequest) returns (DevicePolicyIdResponse);
+  rpc UpdateDevicePolicy(UpdateDevicePolicyRequest) returns (DevicePolicyIdResponse);
+}
+
+
+message GetDevicePolicyRequest {
+  string deviceId = 1;
+}
+
+message ListDevicesByPolicyRequest {
+  string policy_id = 1;
+}
+
+message ListDevicesByPolicyResponse {
+  repeated string device_ids = 2;
+}
+
+message CreateDevicePolicyRequest {
+  DevicePolicyModel device_policy = 1;
+}
+
+
+message UpdateDevicePolicyRequest {
+  DevicePolicyUpdateModel policy = 1;
+}
+
+message DevicePolicyIdResponse {
+  string id = 1;
+}

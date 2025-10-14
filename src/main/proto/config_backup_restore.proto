@@ -12,26 +12,96 @@ option java_multiple_files = true;
 option java_package = "net.canogaperkins.smm.config_backup_restore.controller.grpc.lib";
 option java_outer_classname = "ConfigBackupRestoreControllerProto";
 
+import "config_backup_policy_model.proto";
+import "config_backup_policy_controller.proto";
+import "config_restore_controller.proto";
+import "config_backup_file_controller.proto";
 /**
  * The ConfigBackupRestoreController service API.
  */
 service ConfigBackupRestoreController {
-    rpc GetBackup (GetBackupRequest) returns (GetBackupResponse);
-    rpc InitBackup (InitBackupRequest) returns (InitBackupResponse);
+    rpc GetDeviceConfigBackup (GetBackupRequest) returns (GetBackupResponse);
+    rpc CreateAndAssignBackupPolicy (CreateAndAssignBackupPolicyRequest) returns (BackupPolicyOperationResponse);
+    rpc UpdateAndAssignBackupPolicy (UpdateAndAssignBackupPolicyRequest) returns (BackupPolicyOperationResponse);
+
+    rpc CreateAndAndScheduleBackupPolicy (CreateAndScheduleBackupPolicyRequest) returns (PolicyIdResponse);
+    rpc UpdateAndAndRescheduleBackupPolicy (UpdateAndRescheduleBackupPolicyRequest) returns (PolicyIdResponse);
+    rpc DeletePolicies (net.canogaperkins.smm.config_backup_policy.controller.grpc.DeletePoliciesRequest) returns (net.canogaperkins.smm.config_backup_policy.controller.grpc.DeletePoliciesResponse);
+    
+    rpc ListDeviceBackupFilesWithConfigState (net.canogaperkins.smm.config_backup_file.controller.grpc.ListBackupFilesRequest) returns (ListBackupFilesWithConfigStateResponse);
+
+    rpc SetRunningConfig (SetConfigRequest) returns (net.canogaperkins.smm.config_restore.controller.grpc.StageBackupResponse);
+    rpc SetStartupConfig (SetConfigRequest) returns (net.canogaperkins.smm.config_restore.controller.grpc.StageBackupResponse);
+    rpc ResetConfig (ResetConfigRequest) returns (net.canogaperkins.smm.config_restore.controller.grpc.StageBackupResponse); 
 }
 
 message GetBackupRequest {
-
+  string device_id = 1;
 }
 
 message GetBackupResponse {
-    
+  string event_id = 1;
 }
 
-message InitBackupRequest {
-  repeated string device_ids = 1;
+message CreateAndAssignBackupPolicyRequest {
+    net.canogaperkins.smm.config_backup_policy.controller.grpc.ConfigBackupPolicyModel policy = 1;
+    repeated string devices = 2;
 }
 
-message InitBackupResponse {
-  string backup_event_id = 1;
+message UpdateAndAssignBackupPolicyRequest {
+    net.canogaperkins.smm.config_backup_policy.controller.grpc.ConfigBackupPolicyUpdateModel policy = 1;
+    repeated string devices = 2;
+}
+
+message PolicyIdResponse {
+    string policy_id = 1;
+}
+
+
+message DeviceAssignmentResult {
+  string deviceId = 1;
+  bool success = 2;
+  optional string errorMessage = 3;
+}
+
+// Response for create or update + assign
+message BackupPolicyOperationResponse {
+  string policyId = 1;
+  repeated DeviceAssignmentResult deviceResults = 2;
+}
+
+
+message CreateAndScheduleBackupPolicyRequest {
+  net.canogaperkins.smm.config_backup_policy.controller.grpc.ConfigBackupPolicyModel policy = 1;
+}
+
+message UpdateAndRescheduleBackupPolicyRequest {
+  net.canogaperkins.smm.config_backup_policy.controller.grpc.ConfigBackupPolicyUpdateModel policy = 1;
+}
+
+message SetConfigRequest {
+  string device_id = 1;
+  string file_id = 2;
+}
+
+message SetConfigResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ResetConfigRequest {
+  string device_id = 1;
+}
+
+message BackupFileWithConfigState {
+  string id = 1;
+  string fileName = 2;
+  string checksum = 3;
+  string deviceId = 4;
+  string created_at = 5;
+  bool isStage = 6;
+}
+
+message ListBackupFilesWithConfigStateResponse {
+  repeated BackupFileWithConfigState backup_files = 1;
 }

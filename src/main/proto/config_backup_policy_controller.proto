@@ -18,8 +18,11 @@ service ConfigBackupPolicyController {
   rpc GetPolicy(GetPolicyRequest) returns (GetPolicyResponse);
   rpc GetDevicePolicy(GetDevicePolicyRequest) returns (GetPolicyResponse);
   rpc ListPolicies(ListPoliciesRequest) returns (ListPoliciesResponse);
-  rpc createPolicy(CreatePolicyRequest) returns (CreatePolicyResponse);
-  rpc updatePolicy(UpdatePolicyRequest) returns (UpdatePolicyResponse);
+  rpc ListPoliciesWithDetails(ListPoliciesRequest) returns (ListPoliciesWithDetailsResponse);
+  rpc CreatePolicy(CreatePolicyRequest) returns (CreatePolicyResponse);
+  rpc UpdatePolicy(UpdatePolicyRequest) returns (UpdatePolicyResponse);
+  rpc DeletePolicies(DeletePoliciesRequest) returns (DeletePoliciesResponse);
+  rpc UpdatePolicyScheduleTimestamps (UpdateScheduleTimestampsRequest) returns (PolicyIdResponse);
 }
 
 message GetPolicyRequest {
@@ -38,6 +41,10 @@ message ListPoliciesRequest {
 }
 
 message ListPoliciesResponse {
+  repeated ConfigBackupPolicyBaseModel policies = 1;
+}
+
+message ListPoliciesWithDetailsResponse {
   repeated ConfigBackupPolicyModel policies = 1;
 }
 
@@ -55,4 +62,22 @@ message UpdatePolicyRequest {
 
 message UpdatePolicyResponse {
   ConfigBackupPolicyModel policy = 1;
+}
+
+message DeletePoliciesRequest {
+  repeated string policy_ids = 1;
+}
+
+message DeletePoliciesResponse {
+  int32 count = 1;
+}
+
+message UpdateScheduleTimestampsRequest {
+  string policy_id = 1;
+  string last_run = 2;
+  string next_run = 3; 
+}
+
+message PolicyIdResponse {
+  string policy_id = 1 ;
 }

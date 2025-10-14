@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.config_restore.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.config_restore.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "ConfigRestoreModelProto";
+
+
+// The Config restore.
+message ConfigRestoreModel {
+  string deviceId = 1;
+  string stagedFileRefId = 2;
+  optional bool appliedAsStartup = 3;
+  optional string createdAt = 4;
+  optional string updatedAt = 5;
+}
+
+message ConfigRestoreUpdateModel {
+  string deviceId = 1;
+  optional string stagedFileRefId = 2;
+  optional bool appliedAsStartup = 3;
+  optional string updatedAt = 4;
+}

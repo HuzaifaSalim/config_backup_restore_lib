@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package net.canogaperkins.smm.device_policy.controller.grpc;
+
+option java_package = "net.canogaperkins.smm.device_policy.controller.grpc.lib";
+option java_multiple_files = true;
+option java_outer_classname = "DevicePolicyModelProto";
+
+
+// The Config backup device-policy mapper.
+message DevicePolicyModel {
+  string id = 1;
+  string deviceId = 2;
+  string policyId = 3;
+  optional string createdAt = 4;
+  optional string updatedAt = 5;
+}
+
+message DevicePolicyUpdateModel {
+  string deviceId = 1;
+  string policyId = 2;
+  optional string updatedAt = 3;
+}

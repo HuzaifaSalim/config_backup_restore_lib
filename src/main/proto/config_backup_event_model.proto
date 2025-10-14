@@ -14,23 +14,21 @@ message ConfigBackupEventModel {
   optional string policyId = 3;
   string eventType = 4;
   optional string status = 5;
-  optional string deletedBy = 6;
-  optional string message = 7;
-  optional string fileName = 8;
-  optional string startedAt = 9;
-  optional string completedAt = 10;
-  optional string expireAt = 11;
-  optional string updatedAt = 12;
+  optional string message = 6;
+  optional string fileRefId = 7;
+  optional string startedAt = 8;
+  optional string completedAt = 9;
+  optional string expireAt = 10;
+  optional string updatedAt = 11;
 }
 
 
 message ConfigBackupEventUpdateModel {
   string id = 1;
   optional string status = 2;
-  optional string deletedBy = 3;
-  optional string message = 4;
-  optional string fileName = 5;
-  optional string completedAt = 6;
-  optional string expireAt = 7;
-  optional string updatedAt = 8;
+  optional string message = 3;
+  optional string fileRefId = 4;
+  optional string completedAt = 5;
+  optional string expireAt = 6;
+  optional string updatedAt = 7;
 }

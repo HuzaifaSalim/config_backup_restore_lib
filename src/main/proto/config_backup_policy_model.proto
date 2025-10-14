@@ -25,6 +25,16 @@ message ConfigBackupPolicyModel {
   optional string updatedAt = 10;
 }
 
+message ConfigBackupPolicyBaseModel {
+  string id = 1;
+  string name = 2;
+  bool enable = 3;
+  optional string scheduleExpr = 5;
+  RetentionPolicyModel retentionPolicy = 6;
+  optional string lastRunTime = 7;
+  optional string nextRunTime = 8;
+}
+
 message ConfigBackupPolicyUpdateModel {
   string id = 1;
   optional string name = 2;
